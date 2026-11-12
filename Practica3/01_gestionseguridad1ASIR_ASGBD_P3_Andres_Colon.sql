@@ -59,4 +59,16 @@ FROM tienda_informatica.articulos
 WHERE precio <= 50.00
 WITH CHECK OPTION;
 
-/**/
+INSERT INTO v_articulos_gama_baja (nombre, precio)
+VALUES ('Artículo de prueba', 75.00);
+
+/*no deberia dejar al no cumplir con lo que muestra la vista*/
+
+/*Tarea 5*/
+/*ver los privilegios y rol de auditor externo*/
+SHOW GRANTS FOR 'auditor_externo'@'%';
+SELECT CURRENT_USER('auditor_externo'), CURRENT_ROLE();
+
+/*a los usuarios finales nunca se les debe dar todos los privilegios por varios motivos, entre otros el que pueden destruir la base de datos por falta de conocimientos o pueden borrar datos, ademas de ser una brecha de seguridad muy seria*/
+
+/*si se eliminase with check options lo que ocurriria es que a la hora de hacer un insert podrias crear algo que este fuera de las restricciones de la tabla, por ejemplo en este caso un produco de mas de 50 en el precio*/
